@@ -15,6 +15,19 @@ $app = new Illuminate\Foundation\Application(
     $_ENV['APP_BASE_PATH'] ?? dirname(__DIR__)
 );
 
+
+if (isset($_ENV['APP_ENV']) && $_ENV['APP_ENV'] === 'production') {
+    $app->useStoragePath('/tmp/storage');
+    
+    // Buat folder logs & cache jika belum ada di /tmp
+    if (!is_dir('/tmp/storage')) {
+        mkdir('/tmp/storage/framework/views', 0777, true);
+        mkdir('/tmp/storage/framework/cache', 0777, true);
+        mkdir('/tmp/storage/framework/sessions', 0777, true);
+        mkdir('/tmp/storage/logs', 0777, true);
+    }
+}
+
 /*
 |--------------------------------------------------------------------------
 | Bind Important Interfaces
